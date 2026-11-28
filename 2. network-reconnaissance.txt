@@ -1,0 +1,46 @@
+DC-1 SECURITY ASSESSMENT
+NETWORK RECONNAISSANCE AND SERVICE DISCOVERY
+
+1. TARGET INFORMATION
+
+Target System: DC-1
+Target IP Address: 192.168.195.137
+Testing Machine: Kali Linux
+
+2. ASSESSMENT OBJECTIVE
+
+The objective of this phase was to identify accessible network ports, discover exposed services, and determine service versions running on the target.
+
+3. RECONNAISSANCE ACTIVITIES
+
+Nmap was used to scan the target and identify accessible TCP services.
+
+Target:
+192.168.195.137
+
+Service and version detection were also performed to gather additional information about the exposed services.
+
+4. IDENTIFIED OPEN PORTS
+
+The reconnaissance results identified the following services:
+
+| Port | Service | Identified Version / Description |
+|------|---------|----------------------------------|
+| 22/tcp | SSH | OpenSSH 6.0p1 |
+| 80/tcp | HTTP | Apache 2.2.22 (Debian) |
+| 111/tcp | RPC | rpcbind |
+
+5. INITIAL OBSERVATIONS
+
+The target exposed three identified TCP services.
+
+SSH provided a remote administration interface, HTTP exposed a web application, and RPC provided an additional network service requiring security review.
+
+The Apache web service was selected for further web application enumeration.
+
+6. NEXT ASSESSMENT PHASE
+
+Further investigation focused on the web application hosted on port 80, including technology identification, Drupal enumeration, and vulnerability assessment.
+
+NOTE:
+The service versions and port information reflect the reconnaissance results recorded during the assessment.
