@@ -1,0 +1,51 @@
+DC-1 SECURITY ASSESSMENT
+WEB APPLICATION ENUMERATION
+
+1. TARGET INFORMATION
+
+Target IP Address: 192.168.195.137
+Web Service: HTTP
+Port: 80/tcp
+Web Server: Apache 2.2.22 (Debian)
+Identified Application: Drupal 7
+PHP Version: 5.4.45
+
+2. ASSESSMENT OBJECTIVE
+
+The objective was to identify the web application hosted on the target, determine its underlying technologies, and discover accessible application resources that could support further security testing.
+
+3. TECHNOLOGY IDENTIFICATION
+
+The web application assessment identified:
+
+- Web Server: Apache 2.2.22 (Debian)
+- Content Management System: Drupal 7
+- Server-side Technology: PHP 5.4.45
+
+4. WEB APPLICATION ENUMERATION
+
+The following application resources were identified or investigated:
+
+- /user/login
+- /robots.txt
+- Drupal application paths
+- /CHANGELOG.txt
+
+The /user/login endpoint was identified as the Drupal login page.
+
+The /CHANGELOG.txt resource was investigated but returned HTTP 404 during the recorded assessment.
+
+5. INITIAL OBSERVATIONS
+
+The target was running an older Drupal 7 application and an outdated PHP implementation.
+
+The identified software versions warranted further security investigation.
+
+The Drupal login endpoint and application structure provided useful information for the subsequent vulnerability assessment.
+
+6. NEXT ASSESSMENT PHASE
+
+The next phase focused on evaluating the Drupal application for known security vulnerabilities and validating relevant findings through controlled testing.
+
+NOTE:
+The Drupal 7 release number was not independently confirmed during this enumeration phase. No unverified application paths or version details are presented as confirmed findings.
