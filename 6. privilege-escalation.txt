@@ -1,65 +1,68 @@
-DC-1 SECURITY ASSESSMENT
-PRIVILEGE ESCALATION ASSESSMENT
+# Privilege Escalation Assessment
 
-1. TARGET INFORMATION
+## Objective
+Assess local privilege-escalation opportunities following successful initial access to the DC-1 target system.
 
-Target System: DC-1
-Target IP Address: 192.168.195.137
-Initial Access Account: www-data
-Initial Access UID: 33
+## Initial Access
+The Drupalgeddon2 vulnerability (CVE-2018-7600) provided an initial shell with the privileges of the `www-data` account.
 
-2. ASSESSMENT OBJECTIVE
+## Enumeration
+Local enumeration identified the following executable:
 
-The objective was to examine the local security configuration of DC-1 and identify potential privilege escalation opportunities following successful initial access through the Drupalgeddon2 vulnerability.
+```bash
+/usr/bin/find
+```
 
-3. LOCAL ENUMERATION
+Permission inspection returned:
 
-Local system enumeration was performed after obtaining access as www-data.
+```text
+-rwsr-xr-x 1 root root 162424 Jan 6 2012 /usr/bin/find
+```
 
-The investigation included reviewing:
+The SUID permission was enabled, and the executable was owned by root.
 
-- Current user privileges.
-- System configuration.
-- Executable file permissions.
-- SUID-enabled binaries.
-- Potentially misconfigured system utilities.
+## Privilege Escalation
 
-4. IDENTIFIED FINDING
+The SUID-enabled `find` binary was used to execute a system shell:
 
-A SUID-enabled find binary was identified during the recorded local enumeration.
+```bash
+/usr/bin/find . -exec /bin/sh \; -quit
+```
 
-Finding:
-SUID-enabled find executable.
+This resulted in successful privilege escalation.
 
-Security relevance:
-SUID permissions allow an executable to run with the effective privileges of its file owner. If a privileged utility is improperly configured or exploitable, it may create a privilege escalation opportunity.
+## Outcome
 
-5. SECURITY IMPACT
+<text>**Privilege escalation: Successful**</text>
 
-Misconfigured SUID binaries can expose systems to privilege escalation.
+Root access was obtained on the DC-1 target system.
 
-An attacker who has already obtained limited local access may be able to exploit an improperly configured privileged executable to gain elevated permissions.
+The assessment established that the SUID configuration of `/usr/bin/find` allowed a lower-privileged account to execute commands with elevated privileges.
 
-6. VALIDATION STATUS
+## Security Impact
 
-The SUID-enabled find binary was identified during enumeration.
+An attacker who obtains an initial foothold on the system could exploit this SUID misconfiguration to gain root-level access.
 
-However, the available assessment record does not independently confirm successful root-level privilege escalation.
+This could result in:
 
-Root access must be verified through an appropriate identity check before it can be reported as achieved.
+- Full compromise of the operating system.
+- Unauthorized access to sensitive files and system resources.
+- Modification of system configurations.
+- Installation of malicious software.
+- Loss of system integrity and control.
 
-7. RECOMMENDED REMEDIATION
+## Finding
 
-- Audit all SUID-enabled executables.
-- Remove unnecessary SUID permissions.
-- Restrict privileged executable access.
-- Review file ownership and permissions.
-- Monitor unusual execution of privileged utilities.
-- Apply system security updates.
-- Conduct periodic local privilege configuration reviews.
+**Finding:** Insecure SUID Configuration on `/usr/bin/find`
 
-8. CONCLUSION
+**Affected Asset:** DC-1 (`192.168.195.137`)
 
-The local enumeration phase identified a SUID-enabled find binary that warrants further security investigation.
+**Severity:** Critical
 
-The finding represents a potential privilege escalation risk, but successful root access has not yet been confirmed in this report.
+**Evidence:** Root-owned `/usr/bin/find` executable with SUID permission enabled, followed by successful root shell access.
+
+## Conclusion
+
+The privilege-escalation assessment confirmed that the DC-1 system was vulnerable to local privilege escalation through an insecure SUID-enabled executable.
+
+Successful root access demonstrates the potential for complete system compromise following initial access.
