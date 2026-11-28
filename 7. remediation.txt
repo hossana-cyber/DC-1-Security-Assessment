@@ -1,0 +1,92 @@
+# Remediation Report
+
+## Assessment Overview
+
+**Target:** DC-1  
+**Target IP:** 192.168.195.137  
+**Assessment Type:** Network and Web Application Security Assessment  
+**Environment:** Authorized isolated virtual lab
+
+## 1. Drupalgeddon2 – CVE-2018-7600
+
+**Finding:** Drupal 7 application vulnerable to remote code execution.
+
+**Risk:** Critical
+
+**Potential Impact:**
+- Unauthorized remote command execution.
+- Initial access to the web server.
+- Exposure or modification of application data.
+- Further compromise of the underlying operating system.
+
+**Recommended Remediation:**
+- Upgrade Drupal to a supported, secure release.
+- Apply the relevant security patches.
+- Remove unsupported Drupal components and modules.
+- Restrict administrative access.
+- Conduct regular vulnerability assessments and security updates.
+
+## 2. Insecure SUID Configuration – /usr/bin/find
+
+**Finding:** The `/usr/bin/find` executable was owned by root and configured with the SUID permission.
+
+**Risk:** Critical
+
+**Potential Impact:**
+- Local privilege escalation.
+- Unauthorized root-level command execution.
+- Complete operating system compromise.
+
+**Recommended Remediation:**
+- Remove unnecessary SUID permissions from `/usr/bin/find`.
+- Audit all SUID-enabled executables across the system.
+- Restrict administrative privileges according to the principle of least privilege.
+- Monitor changes to privileged executable permissions.
+
+Recommended command:
+
+```bash
+chmod u-s /usr/bin/find
+```
+
+## 3. Outdated Software Components
+
+**Finding:** The assessment identified legacy software versions, including Apache 2.2.22 and PHP 5.4.45.
+
+**Risk:** High
+
+**Recommended Remediation:**
+- Upgrade unsupported software to maintained versions.
+- Apply operating system and application security updates.
+- Remove unnecessary services and components.
+- Establish a regular patch-management process.
+
+## 4. Network Service Exposure
+
+**Finding:** SSH, HTTP and RPC services were accessible during reconnaissance.
+
+**Recommended Remediation:**
+- Disable unnecessary services.
+- Restrict network access using firewall rules.
+- Apply secure SSH configuration.
+- Review RPC exposure and restrict access to trusted systems.
+- Monitor network activity for suspicious connections.
+
+## 5. Security Monitoring and Maintenance
+
+Recommended ongoing controls:
+
+- Conduct periodic vulnerability assessments.
+- Monitor authentication and system activity logs.
+- Review privileged account access.
+- Perform regular configuration audits.
+- Maintain secure backups.
+- Establish an incident response procedure.
+
+## Final Assessment Conclusion
+
+The assessment demonstrated a complete compromise path, beginning with remote exploitation of a vulnerable Drupal application and progressing to root-level access through an insecure SUID configuration.
+
+The findings highlight the importance of timely security patching, secure system configuration, least-privilege access controls and continuous security monitoring.
+
+**Overall Assessment Outcome:** Successful exploitation and privilege escalation confirmed in the authorized lab environment.
