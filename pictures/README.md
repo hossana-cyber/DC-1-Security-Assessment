@@ -2,7 +2,7 @@ Screenshots documenting the security assessment findings and verification eviden
 
 ## Assessment Evidence
 
-Screenshots documenting the key stages and verified outcomes of the DC-1 security assessment are available in the [`evidence`](evidence/) directory.
+Screenshots documenting the key stages and verified outcomes of the DC-1 security assessment are available in the [`pictures`](evidence/) directory.
 
 ### Network Reconnaissance
 - [Host Discovery](evidence/01-host-discovery.png)
