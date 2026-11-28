@@ -1,0 +1,62 @@
+DC-1 SECURITY ASSESSMENT
+ASSESSMENT OVERVIEW
+
+1. PROJECT DETAILS
+
+Project: DC-1 Security Assessment
+Target System: DC-1
+Target IP Address: 192.168.195.137
+Testing Platform: Kali Linux
+Virtualization Platform: VMware
+Assessment Type: Network and Web Application Security Assessment
+
+2. ASSESSMENT OBJECTIVE
+
+The objective of this assessment was to evaluate the security posture of the DC-1 virtual machine through network reconnaissance, service enumeration, web application security testing, vulnerability validation, controlled exploitation, and privilege escalation analysis.
+
+3. ASSESSMENT SCOPE
+
+The assessment included:
+
+- Network reconnaissance and port discovery.
+- Service and version identification.
+- Web application enumeration.
+- Drupal vulnerability assessment.
+- Controlled exploitation.
+- Initial access verification.
+- Local privilege escalation investigation.
+- Remediation recommendations.
+
+4. TOOLS USED
+
+- Nmap: Network reconnaissance and service enumeration.
+- Metasploit Framework: Vulnerability validation and controlled exploitation.
+- Meterpreter: Initial access and post-exploitation assessment.
+- Kali Linux: Security testing platform.
+- VMware: Virtual laboratory environment.
+
+5. ASSESSMENT APPROACH
+
+The assessment followed these stages:
+
+- Target identification.
+- Network reconnaissance.
+- Service enumeration.
+- Web application assessment.
+- Vulnerability identification.
+- Controlled exploitation.
+- Post-exploitation investigation.
+- Privilege escalation assessment.
+- Documentation and remediation.
+
+6. INITIAL ACCESS STATUS
+
+A Drupalgeddon2 vulnerability associated with CVE-2018-7600 was successfully exploited during the assessment.
+
+Initial Meterpreter access was established under the www-data account.
+
+Root-level access has not been recorded as confirmed in this assessment overview.
+
+7. TESTING ENVIRONMENT
+
+All activities were conducted against the intentionally vulnerable DC-1 virtual machine within an isolated laboratory environment.
